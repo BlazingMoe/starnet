@@ -116,6 +116,7 @@
       { capId: 'cabinet', tool: 'etsy.pod.prepare', scope: 'read', requiresConsent: false, network: false },
       { capId: 'cabinet', tool: 'crm.demo.generate', scope: 'read', requiresConsent: false, network: false },
       { capId: 'cabinet', tool: 'website.demo.generate', scope: 'read', requiresConsent: false, network: false },
+      { capId: 'cabinet', tool: 'motion.clip.prepare', scope: 'read', requiresConsent: false, network: false },
       { capId: 'cabinet', tool: 'fs.list', scope: 'read', requiresConsent: false, network: false },
       { capId: 'cabinet', tool: 'fs.search', scope: 'read', requiresConsent: false, network: false },
       { capId: 'cabinet', tool: 'fs.write', scope: 'write', requiresConsent: true, network: false },

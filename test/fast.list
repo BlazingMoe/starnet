@@ -388,6 +388,8 @@ test/eval-skills-runner.test.js
 test/dossierinject.test.js
 test/recipes.test.js
 test/website-demo.test.js
+test/motion-clip.test.js
+test/motion-clip.browser.mjs
 test/recipes.sop.test.js
 test/recipefit.test.js
 test/loop-templates.test.js

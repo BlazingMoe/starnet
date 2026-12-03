@@ -78,6 +78,7 @@ const { makeYoutubePrivate } = require('./youtube-private.js');
 const { makeRenderStore } = require('./video-render-transaction.js');
 const { makeShotstackStage } = require('./shotstack-stage.js');
 const { makeWebsiteDemoTools } = require('./tools/builtin/website-demo.js'); // Pure fictional website demo generator; export remains through fs.write
+const { makeMotionClipTools } = require('./tools/builtin/motion-clip.js');
 const { makeCrmDemoTools } = require('./tools/builtin/crm-demo.js');
 const { makeVisualAssetTools } = require('./tools/builtin/visual-assets.js');
 const { makeImageTools } = require('./tools/builtin/image.js');           // STUDIO: image_generate / image_analyze (OpenRouter multimodal)
@@ -15667,6 +15668,7 @@ async function runOnce(o) {
   makeCrmDemoTools().register(registry);
   makeVisualAssetTools({ fsp, pathMod: path, root: WORKSPACES, clock: () => Date.now() }).register(registry);
   makeWebsiteDemoTools().register(registry); // pure bounded template; filesystem export remains consent-gated fs.write
+  makeMotionClipTools().register(registry);
   makeNotebookTools({ store: notebookStore, clock: { now: () => Date.now() }, redact, rank, eligibleMemoryRecords, canReadStructuredLesson:canReadProjectLesson, nextTrust: memcore.nextTrust, findSimilar: memcore.findSimilar }).register(registry);   // §5.6: scrub secrets at the write boundary; rank: explicit read shares auto-recall's relevance order; nextTrust: notebook.feedback rating fold; findSimilar: near-dupe guard so the same belief can't accumulate in N phrasings
   makeDecisionTools({ store: notebookStore, clock: { now: () => Date.now() }, redact, proposeLesson: queueDecisionLessonCandidate }).register(registry);   // structured untrusted decision history: same durable store, excluded from notebook recall
   registry.register(LessonPromotion.makeEffectTool({ store:notebookStore, clock:{now:()=>Date.now()}, redact })); // measured reuse evidence remains unverified/reference-only

@@ -2,6 +2,8 @@
 
 ## Current development client and tool checkpoint (2026-12-03)
 
+Motion foundation increment: `motion.clip.prepare` prepares a pure synthetic typography/shape clip as three fixed files (`index.html`, `timeline.json`, `README.md`). The original fictional identity, 1–5 supplied scenes, finite millisecond timing up to 20 seconds, portrait/landscape preview up to 720 pixels and deterministic seek API form a bounded editable source package. Play/pause, scrub, transcript and reduced-motion behavior are provided locally. The built-in Synthetic Motion Clip Draft workflow exports through ordinary consent-gated byte-verified writers and exact readback. This is native HTML preview preparation, not rendered MP4, a completed HyperFrames benchmark, real-company content or final visual/customer acceptance. The optional renderer/codec/asset comparison and later ComfyUI adapter remain open.
+
 This checkpoint supersedes earlier FreeLLMAPI development-route decisions below while preserving their historical record. The FreeLLMAPI application at `F:\Codex\tools\freellmapi` and its exact `C:` roaming junction were deleted at the operator's explicit request. The project's `freellmapi` provider profile remains compatibility-only until a proper replacement is implemented; it is not the active development route.
 
 OpenCodex `2.100.12` is installed at `F:\Codex\tools\opencodex`. Isolated `--version` and `--help` checks passed. Actual provider/tool/stream/resume acceptance has not passed, and native Codex configuration has not been switched. No savings are established or claimed. Development must continue through the existing native path until replacement acceptance is complete.
@@ -23,6 +25,8 @@ No other client is active. Future candidate order: (1) benchmark HyperFrames on 
 - Missing runtime evidence stays unknown/unavailable; dashboards must not invent state merely to look complete.
 
 ## Development method and checkpoint (2026-10-15)
+
+Storage update 2026-12-03: the physical canonical checkout is now `F:\Moe AI Station\starnet`; the earlier `F:\Codex\2026-10-01\wichtig\work\starnet` is a compatibility junction. Project learning/acceptance directories are alongside the new checkout. Shared Codex home, plugin/runtime data and OpenCodex remain in their existing F:-backed shared locations; known C: data paths were confirmed as junctions. Use the physical checkout for new work. This changes storage, not the branch, required gates or acceptance scope.
 
 Use one project method alongside this roadmap; this section records execution policy and the current handoff, not a second feature-status ledger. Start from the canonical development checkout, inspect the branch/HEAD, local changes, remote state and required CI evidence, then finish interrupted work before selecting another block. If required CI is pending, missing or unknown, stop development until its state is resolved; do not edit under uncertain gate status. Reuse existing successful evidence and resume ordered gates at their first outstanding step. Diagnose the first real failure, preserve the gate, and report unavailable environment prerequisites as blockers rather than passes or skips. Necessary implementation, integration, recovery work and end-to-end acceptance take precedence over accelerating first launch.
 

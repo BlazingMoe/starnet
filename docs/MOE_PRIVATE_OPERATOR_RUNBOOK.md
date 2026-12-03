@@ -5,6 +5,8 @@ It is intentionally separate from StarNet's public release/signing/branding runb
 
 ## Scope
 
+Synthetic motion practice: use the built-in **Synthetic Motion Clip Draft** recipe with portrait or landscape, leave optional scenes blank for the original fictional example, and choose a new private export folder. Approve only the normal file writes. A successful export reports `index.html`, `timeline.json` and `README.md` with verified readback receipts; open `index.html` locally to inspect Play/Pause, the time slider and the transcript. Reduced-motion mode disables playback but retains manual seeking. This produces an editable synthetic HTML preview, not MP4. Rendering and HyperFrames compatibility are still pending. Supplied scene text must remain invented; the generator does not accept external media or executable markup.
+
 Moe AI Station is operated by one owner for private work. The active objective is usable
 capability, reliability, autonomy, cost control, recovery, research and business execution.
 Public redistribution, independent installer signing, public updater infrastructure and a

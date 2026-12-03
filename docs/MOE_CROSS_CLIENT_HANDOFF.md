@@ -8,6 +8,12 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ## Bearbeitungsübergabe
 
+### Synthetic motion clip foundation — 2026-12-03
+
+- Status: **IN_PROGRESS**. Codex owns this block from clean local/remote-identical `a8e6e5d8e4db55692e946dba3494b4e327300a20`; all five required GitHub checks were freshly verified successful (`47118489328`, `47118489243`, `47118489559`, `47118489374`, `47118476437`). Current physical checkout is `F:\Moe AI Station\starnet`; the historical F: path is a compatibility junction. No competing client claims active work.
+- One native Crack Astra worker owns a pure bounded synthetic motion-clip package, existing capability/host/catalogue integration, mirrored UI mappings and tests. Lead owns documentation and final acceptance. The intended output is an editable local HTML preview and timeline, not a rendered MP4 or proven HyperFrames integration. No install, external asset/provider, publication or paid action. Executable project validation remains one bundled GitHub batch. Shared usage at block selection: 58% short-window used, 9% weekly used; these are account observations, not block costs.
+- Lead reviewed the actual generator, integration and tests; corrected missing expected-tool inventory before publication. Static syntax, mirror hashes and diff checks pass. The GitHub batch includes real verified-file export/denial and isolated Chromium checks for hostile text, deterministic seeking, keyboard/play/pause/scrub, reduced motion, portrait/landscape fit and no external requests/storage. No executable project test was run locally. Status: **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Human visual/playback and HyperFrames/render acceptance remain open. No new block before five green result-commit checks.
+
 ### Current migration checkpoint — 2026-12-03
 
 - Status: **IN_PROGRESS**. The FreeLLMAPI application at `F:\Codex\tools\freellmapi` and its exact `C:` roaming junction were deleted at the operator's explicit request. The project `freellmapi` profile remains compatibility-only pending a proper replacement.
