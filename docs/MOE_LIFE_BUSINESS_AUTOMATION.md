@@ -2,6 +2,18 @@
 
 Recorded 2026-10-02 from the operator's explicit product direction. This is a living delivery plan, not evidence that accounts are connected or businesses are running.
 
+## Optional production-tool evaluation order (2026-12-03)
+
+The existing production-tool governor remains the boundary for optional applications. Evaluate candidates in this order, without treating installation or process success as product acceptance:
+
+1. Benchmark HyperFrames using a short original synthetic video; consider an optional governor adapter only if the comparison demonstrates a useful improvement.
+2. Inventory the existing ComfyUI installation, hardware, models and licences before considering an approved loopback workflow adapter.
+3. Run selective 100x property checks without timed grinding.
+4. Compare MoneyPrinterTurbo on identical input before considering integration with overlapping capability.
+5. Consider OpenHands only to address a concrete observed execution gap.
+
+Keep storage on `F:` and allow one heavy job at a time. This plan adds no paid, account or publishing authority. See the [roadmap's current development checkpoint](MOE_AI_STATION_ROADMAP.md#current-development-client-and-tool-checkpoint-2026-12-03) for the OpenCodex status and acceptance boundary.
+
 ## Product goal
 
 Moe is the operator's versatile central personal system for everyday life, learning, research, creative work, software, documents, data, communication, planning and business. The operator clarified that the following three jobs are examples of the breadth desired, not a restriction to three industries or a fixed delivery sequence:

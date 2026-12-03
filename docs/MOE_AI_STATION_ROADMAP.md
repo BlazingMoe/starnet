@@ -1,5 +1,15 @@
 # Moe AI Station — Implementation Roadmap
 
+## Current development client and tool checkpoint (2026-12-03)
+
+This checkpoint supersedes earlier FreeLLMAPI development-route decisions below while preserving their historical record. The FreeLLMAPI application at `F:\Codex\tools\freellmapi` and its exact `C:` roaming junction were deleted at the operator's explicit request. The project's `freellmapi` provider profile remains compatibility-only until a proper replacement is implemented; it is not the active development route.
+
+OpenCodex `2.100.12` is installed at `F:\Codex\tools\opencodex`. Isolated `--version` and `--help` checks passed. Actual provider/tool/stream/resume acceptance has not passed, and native Codex configuration has not been switched. No savings are established or claimed. Development must continue through the existing native path until replacement acceptance is complete.
+
+The codex-on-crack marketplace remote/local HEAD is `9dee6ca9aaa73e0008123eff872871e88b94a12a`. Core `2.2.2+codex.20261002` is now installed. Panel `0.5.1` was already current; a redundant reinstall is locked, while its existing status works. Panel launch is false. Native roles doctor is static-ready, and an Astra worker was observed in the last turn. The current project base is clean at `5e39e19832ed75c25cddc4e816fb854090cddb07`; all five required gates were freshly verified: `45189789449`, `45189789509`, `45189789450`, `45189789503`, and `45189773310`.
+
+No other client is active. Future candidate order: (1) benchmark HyperFrames on a short original synthetic video, then consider an optional governor adapter; (2) inventory existing ComfyUI, hardware, models and licences, then consider an approved loopback workflow adapter; (3) selective 100x property checks without timed grinding; (4) same-input MoneyPrinterTurbo comparison before any overlap integration; (5) OpenHands only if a concrete execution gap is identified. Keep storage on `F:`, permit one heavy job at a time, and add no paid, account or publishing authority.
+
 > Working project name. This document tracks the derivative architecture and implementation plan for `BlazingMoe/starnet`.
 
 ## Principles
