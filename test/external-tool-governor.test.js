@@ -69,6 +69,48 @@ const {makeExternalToolTools}=require('../sidecar/tools/builtin/external-tools.j
   A.eq(registered.scope,'read','inspection has no mutation scope');
   A.eq(launches,2,'setup failure and inspection did not launch another process');
   A.eq(inspected.mode,'LOW_RESOURCE_OPTIONAL_TOOLS','inspection explains the active policy');
+
+  let fixtureLaunches=0,fixtureTemp=null;
+  const fixtureSpawn=()=>{fixtureLaunches++;const child=new EventEmitter();queueMicrotask(()=>child.emit('close',0,null));return child;};
+  const fixtureGovernor=(io=fsp)=>makeExternalToolGovernor({root,os:fakeOs,spawn:fixtureSpawn,fsp:io,clock:testClock,rng:testRng});
+  const binaryGovernor=fixtureGovernor();
+  const collectSpec=(collectFiles,write)=>({collectFiles,argsFactory:async({temp})=>{fixtureTemp=temp;await write(temp);return[];}});
+  async function rejected(g,spec,pattern,label){let error=null;try{await g.run('siteone',spec);}catch(e){error=e;}A.ok(error&&pattern.test(error.message),label);A.eq(g.inspect().active,null,label+' releases slot');}
+  for(const collectFiles of [
+    [{name:'out',path:'out',encoding:'base64'}],
+    [{name:'out',path:'out'},{name:'out',path:'other'}]
+  ])await rejected(binaryGovernor,{collectFiles},/encoding|duplicate/,'invalid collection preflight');
+  A.eq(fixtureLaunches,0,'unsupported encoding and duplicate names never spawn');
+  const binary=Buffer.from([0xff,0x00,0x80,0x41]);
+  const binaryResult=await binaryGovernor.run('siteone',collectSpec([{name:'out',path:'out',encoding:'buffer'}],temp=>fsp.writeFile(P.join(temp,'out'),binary)));
+  A.ok(Buffer.isBuffer(binaryResult.files.out.data),'binary output remains a Buffer');
+  A.eq(binaryResult.files.out,{bytes:4,data:binary},'binary output preserves invalid UTF-8 and NUL bytes');
+  A.eq(fs.existsSync(fixtureTemp),false,'binary collection cleans temp');
+  await rejected(binaryGovernor,collectSpec([{name:'out',path:'out',maxBytes:3}],temp=>fsp.writeFile(P.join(temp,'out'),binary)),/exceeds limit/,'oversized output');
+  A.eq(fs.existsSync(fixtureTemp),false,'oversized collection cleans temp');
+  await rejected(binaryGovernor,collectSpec([{name:'a',path:'a'},{name:'b',path:'b'}],async temp=>{await fsp.writeFile(P.join(temp,'a'),Buffer.alloc(1024*1024+1));await fsp.writeFile(P.join(temp,'b'),Buffer.alloc(1024*1024));}),/exceeds limit/,'aggregate output ceiling');
+  A.eq(fs.existsSync(fixtureTemp),false,'aggregate failure cleans temp');
+  for(const mode of ['grow','mutate','read-error']){
+    let closed=false,maxRead=0;
+    const racing=fixtureGovernor({...fsp,open:async(path,flags)=>{
+      const handle=await fsp.open(path,flags);let first=true;
+      return{stat:()=>handle.stat(),close:async()=>{closed=true;await handle.close();},read:async(buffer,offset,length,position)=>{
+        maxRead=Math.max(maxRead,buffer.length);
+        if(first){first=false;if(mode==='grow')await fsp.appendFile(path,Buffer.alloc(64));else if(mode==='mutate')await fsp.truncate(path,1);else throw Error('fixture read failure');}
+        return handle.read(buffer,offset,length,position);
+      }};
+    }});
+    await rejected(racing,collectSpec([{name:'out',path:'out',encoding:'buffer',maxBytes:8}],temp=>fsp.writeFile(P.join(temp,'out'),binary)),mode==='grow'?/exceeds limit/:mode==='mutate'?/changed during read/:/fixture read failure/,mode+' during collection');
+    A.ok(maxRead<=9,'read allocation never exceeds item ceiling plus sentinel');
+    A.eq(closed,true,mode+' closes file handle');
+    A.eq(fs.existsSync(fixtureTemp),false,mode+' cleans temp');
+  }
+  const hardLinked=fixtureGovernor();
+  await rejected(hardLinked,collectSpec([{name:'out',path:'out'}],async temp=>{await fsp.writeFile(P.join(temp,'original'),binary);await fsp.link(P.join(temp,'original'),P.join(temp,'out'));}),/regular single-link/,'hard-linked output');
+  A.eq(fs.existsSync(fixtureTemp),false,'hard-link failure cleans temp');
+  const cleanupFailure=fixtureGovernor({...fsp,rm:async()=>{throw Error('fixture cleanup failure');}});
+  await rejected(cleanupFailure,collectSpec([{name:'out',path:'missing'}],async()=>{}),/temp cleanup failed/,'cleanup failure after collection error');
+  A.eq(fs.existsSync(fixtureTemp),true,'failed cleanup is reported rather than silently claimed');
   await fsp.rm(root,{recursive:true,force:true});
   delete process.env.STARNET_TEST_EXTERNAL_SECRET;
   A.report('external-tool-governor.test');

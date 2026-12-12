@@ -8,6 +8,12 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ## Bearbeitungsübergabe
 
+### Bounded binary tool output — 2026-12-12
+
+- Status: **IN_PROGRESS**. Codex owns this block from clean local/remote-identical `c994bf5c57c9b61767594ea7126ca76027725c23`; five required checks freshly verified successful (`47128341831`, `47128341549`, `47128341581`, `47128341848`, `47128321947`). Physical checkout: `F:\Moe AI Station\starnet`. No competing client claim.
+- One native Crack Astra worker owns `sidecar/external-tool-governor.js` and its test file. Lead owns documentation, security/diff acceptance and one bundled GitHub validation batch. Add explicit binary collection while preserving default text consumers and the existing 2 MiB aggregate ceiling; bound actual reads and preserve cleanup. This is a prerequisite for later rendered video output, not an MP4 renderer or provider acceptance. No executable project tests locally, installs or external actions. Shared usage before assignment: 49% short-window / 39% weekly used; account observations do not establish block cost or savings.
+- Status: **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Actual child metadata confirms `gpt-6-astra`. Lead reviewed binary fidelity, default text compatibility, bounded allocation/read, file/link/metadata checks, and failure cleanup fixtures; syntax and diff checks pass. Filesystem race checks remain best effort on supported platforms. Executable validation is reserved for the existing GitHub workflows, with no extra dispatch/rerun. Shared usage at review: 62% short-window / 41% weekly used. No new development before five green exact-commit checks.
+
 ### Synthetic motion clip foundation — 2026-12-03
 
 - Status: **IN_PROGRESS**. Codex owns this block from clean local/remote-identical `a8e6e5d8e4db55692e946dba3494b4e327300a20`; all five required GitHub checks were freshly verified successful (`47118489328`, `47118489243`, `47118489559`, `47118489374`, `47118476437`). Current physical checkout is `F:\Moe AI Station\starnet`; the historical F: path is a compatibility junction. No competing client claims active work.
