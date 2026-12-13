@@ -10,6 +10,8 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ### Private image order inspection — 2026-12-13
 
+- Gate 49065595668 on `9be480345` exposed decoder recovery for an empty JPEG scan. The correction requires payload per scan, preserves the failing fixture and adds restart-only rejection and progressive JPEG coverage. Recheck the correction commit.
+
 - **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Codex integrated private Cabinet image checks, both recipe copies and dispatch tests. Astra supplied the bounded decoder and image fixtures. Lead reviewed the diff and tightened PNG chunk validation. Verify all five checks on the pushed result before continuing. Payout reconciliation passed all five checks on matching local/remote `2e873f121` (49064371547, 49064371534, 49064371360, 49064371415, 49064367836).
 
 ### Payout reconciliation — 2026-12-13

@@ -73,6 +73,9 @@ async function main() {
   assert.ok(sos > 0);
   const entropyStart = sos + 2 + brokenJpeg.readUInt16BE(sos + 2);
   await rejected(Buffer.concat([brokenJpeg.subarray(0, entropyStart), Buffer.from([0xff, 0xd9])]));
+  await rejected(Buffer.concat([brokenJpeg.subarray(0, entropyStart), Buffer.from([0xff, 0xd0, 0xff, 0xd9])]));
+  const progressive = await source().jpeg({ progressive: true }).toBuffer();
+  assert.equal((await inspectImageBytes(progressive)).format, 'jpg');
   const brokenPngParts = [png.subarray(0, 8)];
   for (let offset = 8; offset < png.length;) {
     const length = png.readUInt32BE(offset);

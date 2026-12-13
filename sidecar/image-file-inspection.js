@@ -75,14 +75,23 @@ function sniff(bytes) {
       offset += length;
       if (marker === 0xda) {
         scan = true;
-        // Entropy-coded bytes escape FF with 00; restart markers belong to the scan.
+        // A tolerant decoder can synthesize pixels for an empty scan. Require real
+        // entropy data in each scan, including between restart markers.
+        let payload = false;
         while (offset < bytes.length) {
-          if (bytes[offset] !== 0xff) { offset++; continue; }
+          if (bytes[offset] !== 0xff) { payload = true; offset++; continue; }
           let next = offset + 1;
           while (bytes[next] === 0xff) next++;
-          if (bytes[next] === 0 || (bytes[next] >= 0xd0 && bytes[next] <= 0xd7)) { offset = next + 1; continue; }
+          if (bytes[next] === 0) { payload = true; offset = next + 1; continue; }
+          if (bytes[next] >= 0xd0 && bytes[next] <= 0xd7) {
+            if (!payload) invalid();
+            payload = false;
+            offset = next + 1;
+            continue;
+          }
           break;
         }
+        if (!payload) invalid();
       }
     }
   }
