@@ -1,6 +1,8 @@
 # Moe AI Station — Implementation Roadmap
 
-## Current development client and tool checkpoint (2026-12-03)
+## Current development client and tool checkpoint (2026-12-13)
+
+The operator reserved the full video chain for one of the last integrations before joint acceptance, coordinated with PixelWissen. This supersedes all earlier ordering for video creation, rendering, editing, platform adaptation, scheduling and publishing. Live publication still needs separate approval. Studio inspection now includes optional aggregate ComfyUI image inventory. Verify model provenance, commercial rights, hardware fit and a reviewed workflow before considering local generation. See the [operator runbook](MOE_PRIVATE_OPERATOR_RUNBOOK.md) for configuration. The previously blocked binary collector passed all five checks on `9afe3db98`.
 
 Motion foundation increment: `motion.clip.prepare` prepares a pure synthetic typography/shape clip as three fixed files (`index.html`, `timeline.json`, `README.md`). The original fictional identity, 1–5 supplied scenes, finite millisecond timing up to 20 seconds, portrait/landscape preview up to 720 pixels and deterministic seek API form a bounded editable source package. Play/pause, scrub, transcript and reduced-motion behavior are provided locally. The built-in Synthetic Motion Clip Draft workflow exports through ordinary consent-gated byte-verified writers and exact readback. This is native HTML preview preparation, not rendered MP4, a completed HyperFrames benchmark, real-company content or final visual/customer acceptance. The optional renderer/codec/asset comparison and later ComfyUI adapter remain open.
 

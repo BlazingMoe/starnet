@@ -8,6 +8,11 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ## Bearbeitungsübergabe
 
+### Image tooling inventory — 2026-12-13
+
+- **IN_PROGRESS**. Codex owns the ComfyUI image inventory and documentation. No competing claim. The operator reserved video work for PixelWissen. The previous fork restriction was resolved by the maintainer. Clean matching base `9afe3db98` passed fast-gate 48912170953, secret-history 48912170941, eval-gates 48912170889 and both orchestration runs 48912170888 / 48912165703. This completes binary collection and supersedes the earlier blocked status.
+- **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. GPT-6.3 Astra medium identified the missing Studio grant. Terra implemented bounded image inventory. Lead connected host-only configuration, deferred Studio access, both UI mappings, privacy and real dispatch tests. Syntax, mirror hashes and diff checks passed. Video production through publication is deferred to the final integration phase before joint acceptance. No image generation, licence acceptance or runtime activation. Next independent step is targeted regression coverage for existing business workflows after five green checks.
+
 ### Bounded binary tool output — 2026-12-12
 
 - Status: **IN_PROGRESS**. Codex owns this block from clean local/remote-identical `c994bf5c57c9b61767594ea7126ca76027725c23`; five required checks freshly verified successful (`47128341831`, `47128341549`, `47128341581`, `47128341848`, `47128321947`). Physical checkout: `F:\Moe AI Station\starnet`. No competing client claim.

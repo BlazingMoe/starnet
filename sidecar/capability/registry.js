@@ -315,6 +315,7 @@
     // key the agent already uses (no new provider). image_generate WRITES a file into the agent's workspace, so
     // it is consent-gated like fs.write; image_analyze only READS an image and returns text (consent-free).
     studio: [
+      { capId: 'studio', tool: 'external.tools.inspect', scope: 'read', requiresConsent: false, network: false, deferred: true },
       { capId: 'studio', tool: 'visual.demo.plan', scope: 'read', requiresConsent: false, network: false },
       { capId: 'studio', tool: 'visual.demo.export', scope: 'write', requiresConsent: true, network: false },
       { capId: 'studio', tool: 'visual.demo.validate', scope: 'read', requiresConsent: false, network: false },

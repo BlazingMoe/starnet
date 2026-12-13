@@ -69,6 +69,35 @@ const {makeExternalToolTools}=require('../sidecar/tools/builtin/external-tools.j
   A.eq(registered.scope,'read','inspection has no mutation scope');
   A.eq(launches,2,'setup failure and inspection did not launch another process');
   A.eq(inspected.mode,'LOW_RESOURCE_OPTIONAL_TOOLS','inspection explains the active policy');
+  A.ok(!('root' in inspected),'model-facing inventory omits host root');
+  const {makeRegistry}=require('../sidecar/tools/registry.js');
+  const {resolveTools}=require('../sidecar/capability/resolve.js');
+  const {makeCapCtx}=require('../sidecar/capability/capGate.js');
+  const registry=makeRegistry();
+  let inspections=0;
+  const modelsRoot=P.join(root,'models');
+  await fsp.mkdir(P.join(modelsRoot,'checkpoints'),{recursive:true});
+  await fsp.writeFile(P.join(modelsRoot,'checkpoints','private-client.safetensors'),'synthetic');
+  await fsp.writeFile(P.join(root,'ComfyUI.exe'),'fixture');
+  makeExternalToolTools({governor:{inspect(){inspections++;return governor.inspect();}},
+    comfyImages:{desktopRoot:root,modelsRoot}}).register(registry);
+  const station={agents:{a:{room:'desk'}},rooms:{desk:{objects:[{objectType:'computer'}]}}};
+  const call={id:'inventory',name:'external.tools.inspect',args:{}};
+  const resolve=disabledCaps=>resolveTools('a',station,null,{disabledCaps});
+  A.ok((await registry.dispatch(call,makeCapCtx(resolve()))).isError,'room without Studio cannot inspect');
+  station.rooms.desk.objects.push({objectType:'studio'});
+  A.ok((await registry.dispatch(call,makeCapCtx(resolve({studio:true})))).isError,'Studio switch blocks inspection');
+  const enabled=resolve();
+  A.ok(enabled.deferred.includes(call.name),'inspection discoverable on demand');
+  A.ok((await registry.dispatch({...call,args:{modelsRoot:root}},makeCapCtx(enabled))).isError,'agent cannot choose inventory roots');
+  A.eq(inspections,0,'denials happen before inspection');
+  const inventoryResult=await registry.dispatch(call,makeCapCtx(enabled));
+  A.ok(inventoryResult.ok,'Studio grants read-only inspection');
+  A.eq(JSON.parse(inventoryResult.content).comfyImages.models.base.checkpoints,1,'configured inventory reaches agent');
+  A.ok(!inventoryResult.content.includes('private-client')&&!inventoryResult.content.includes(P.basename(root)),'no local filenames or roots');
+  A.eq(inspections,1,'only one authorized inspection');
+  for(const file of ['../frontend/app/toolprops.js','../website/app/app/toolprops.js'])
+    A.eq(require(file).toolPropType(call.name),'studio','both Studio views map inspection');
 
   let fixtureLaunches=0,fixtureTemp=null;
   const fixtureSpawn=()=>{fixtureLaunches++;const child=new EventEmitter();queueMicrotask(()=>child.emit('close',0,null));return child;};

@@ -32,6 +32,7 @@ const ToolProps = (() => {
     'etsy.pod.prepare': 'cabinet',
     'fiverr.handoff.prepare': 'cabinet',
     'service.studio.prepare': 'cabinet',
+    'external.tools.inspect': 'studio',
     'visual.demo.plan': 'studio',
     'visual.demo.export': 'studio',
     'visual.demo.validate': 'studio',

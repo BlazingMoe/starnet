@@ -15702,7 +15702,9 @@ async function runOnce(o) {
   // Deterministic private finishing: bounded PCM16 WAV edits plus technical byte/container inspection.
   // These tools never replace the lane's required rights review or human listening/playback.
   makeMediaProductionTools({ fsp, pathMod: path, root: WORKSPACES, pathTrust: runPathTrust }).register(registry);
-  makeExternalToolTools({ governor: externalToolGovernor }).register(registry);
+  makeExternalToolTools({ governor: externalToolGovernor, comfyImages: {
+    desktopRoot: ENV('COMFY_DESKTOP_ROOT'), modelsRoot: ENV('COMFY_MODELS_ROOT')
+  } }).register(registry);
   makeSiteOneAuditTools({
     governor: externalToolGovernor,
     assertSafeUrl: skillWebInternals.assertSafeUrl,

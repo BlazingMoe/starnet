@@ -4,6 +4,8 @@ Recorded 2026-10-02 from the operator's explicit product direction. This is a li
 
 ## Optional production-tool evaluation order (2026-12-03)
 
+Operator update 2026-12-13. Defer the entire video chain, including production, editing, platform adaptation, scheduling and publication, to one of the last integrations before joint acceptance. Coordinate with PixelWissen. This overrides earlier sequencing, including items 1 and 4 below. Proceed with image-only inventory under item 2. A local file count cannot establish model identity, commercial permissions or production readiness.
+
 The synthetic motion foundation now prepares an original fictional typography/shape clip with a bounded editable timeline and local HTML preview. Its three fixed outputs use the existing verified export workflow. Operator scene text is data, never executable HTML, CSS or JavaScript; there are no external assets, provider calls, writes or rendering in the generator. Real video rendering, audio/media composition, the same-input HyperFrames quality benchmark and human playback acceptance remain separate work. The preview cannot be claimed as MP4 production or customer delivery.
 
 The existing production-tool governor remains the boundary for optional applications. Evaluate candidates in this order, without treating installation or process success as product acceptance:
