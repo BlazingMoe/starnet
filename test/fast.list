@@ -776,6 +776,8 @@ test/website-leads.test.js
 test/etsy-pod.test.js
 
 test/fiverr-handoff.test.js
+test/image-file-inspection.test.js
+test/image-order.test.js
 test/service-studio.test.js
 
 test/channel-content.test.js

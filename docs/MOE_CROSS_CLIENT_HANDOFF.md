@@ -8,6 +8,10 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ## Bearbeitungsübergabe
 
+### Private image order inspection — 2026-12-13
+
+- **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Codex integrated private Cabinet image checks, both recipe copies and dispatch tests. Astra supplied the bounded decoder and image fixtures. Lead reviewed the diff and tightened PNG chunk validation. Verify all five checks on the pushed result before continuing. Payout reconciliation passed all five checks on matching local/remote `2e873f121` (49064371547, 49064371534, 49064371360, 49064371415, 49064367836).
+
 ### Payout reconciliation — 2026-12-13
 
 - **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Terra fixed settlement grouping and added regression cases for offsetting differences, pending isolation, split files and import order. Lead reviewed the actual diff and updated both dossier recipes. Verify five checks on the result commit before further development.

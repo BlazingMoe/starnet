@@ -69,6 +69,7 @@ const { makeWebsiteAuditTools } = require('./tools/builtin/website-audit.js');
 const { makeWebsiteLeadsTools } = require('./tools/builtin/website-leads.js');
 const { makeEtsyPodTools } = require('./tools/builtin/etsy-pod.js');
 const { makeFiverrHandoffTools } = require('./tools/builtin/fiverr-handoff.js');
+const { makeImageOrderTools } = require('./tools/builtin/image-order.js');
 const { makeServiceStudioTools } = require('./tools/builtin/service-studio.js');
 const { makeChannelContentTools } = require('./tools/builtin/channel-content.js');
 const { makeVideoRenderTools } = require('./tools/builtin/video-render.js');
@@ -15663,6 +15664,7 @@ async function runOnce(o) {
   makeWebsiteLeadsTools().register(registry);
   makeEtsyPodTools().register(registry);
   makeFiverrHandoffTools().register(registry);
+  makeImageOrderTools({ fsp, pathMod: path, root: WORKSPACES }).register(registry);
   makeServiceStudioTools().register(registry);
   makeChannelContentTools().register(registry);
   makeCrmDemoTools().register(registry);

@@ -28,6 +28,8 @@ No other client is active. Future candidate order: (1) benchmark HyperFrames on 
 
 ## Development method and checkpoint (2026-10-15)
 
+Checkpoint 2026-12-13. BIZ-1 settlement reconciliation passed five checks on `2e873f121`. BIZ-2 now offers `image.order.inspect` for one existing private Cabinet image at a time. The manual handoff recipe can compare each supplied workspace final to order specifications and a separately recorded version, filename, byte count and SHA-256. A match covers the measured snapshot only. Human visual, privacy and rights checks remain open, as do image generation and final acceptance. Video work remains deferred until the last integrations before joint acceptance.
+
 Checkpoint 2026-12-13. Studio access and optional ComfyUI inventory passed on `f239d3d6b`. BIZ-1 settlement reconciliation now keeps source system, account and settlement ID together so equal IDs cannot hide differences between unrelated payouts. Preserve those identifiers in the actual-evidence section of the dossier. Matching supplied amounts does not verify a bank transfer.
 
 Storage update 2026-12-03: the physical canonical checkout is now `F:\Moe AI Station\starnet`; the earlier `F:\Codex\2026-10-01\wichtig\work\starnet` is a compatibility junction. Project learning/acceptance directories are alongside the new checkout. Shared Codex home, plugin/runtime data and OpenCodex remain in their existing F:-backed shared locations; known C: data paths were confirmed as junctions. Use the physical checkout for new work. This changes storage, not the branch, required gates or acceptance scope.

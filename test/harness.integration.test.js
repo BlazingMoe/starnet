@@ -27,6 +27,7 @@ const { makeWebsiteAuditTools } = require('../sidecar/tools/builtin/website-audi
 const { makeWebsiteLeadsTools } = require('../sidecar/tools/builtin/website-leads.js');
 const { makeEtsyPodTools } = require('../sidecar/tools/builtin/etsy-pod.js');
 const { makeFiverrHandoffTools } = require('../sidecar/tools/builtin/fiverr-handoff.js');
+const { makeImageOrderTools } = require('../sidecar/tools/builtin/image-order.js');
 const { makeServiceStudioTools } = require('../sidecar/tools/builtin/service-studio.js');
 const { makeChannelContentTools } = require('../sidecar/tools/builtin/channel-content.js');
 const { makeVideoRenderTools } = require('../sidecar/tools/builtin/video-render.js');
@@ -136,6 +137,7 @@ const fixture = {
   makeWebsiteLeadsTools().register(registry);
   makeEtsyPodTools().register(registry);
   makeFiverrHandoffTools().register(registry);
+  makeImageOrderTools({ fsp, pathMod: path, root: ROOT }).register(registry);
   makeServiceStudioTools().register(registry);
   makeChannelContentTools().register(registry);
   makeVideoRenderTools().register(registry);
@@ -206,6 +208,7 @@ const fixture = {
   // ---- DRIFT GUARDS (these alone would have caught both default-path showstoppers) ----
   const EXPECTED = ['browser.attach', 'browser.back', 'browser.click', 'browser.console', 'browser.detach', 'browser.dialog', 'browser.drag', 'browser.emulate', 'browser.eval', 'browser.find', 'browser.forward', 'browser.get_text', 'browser.hover', 'browser.inspect', 'browser.intercept', 'browser.login', 'browser.navigate', 'browser.network', 'browser.pdf', 'browser.press', 'browser.screenshot', 'browser.scroll', 'browser.select', 'browser.snapshot', 'browser.tab_close', 'browser.tab_select', 'browser.tabs', 'browser.type', 'browser.upload', 'browser.viewport', 'browser.vision', 'browser.wait', 'channel.content.prepare', 'channel.render.finalize', 'channel.render.prepare', 'channel.render.reconcile', 'channel.render.submit', 'channel.send', 'channel.targets', 'code.run', 'connectors.list', 'deliverable_note', 'economics.calculate', 'economics.reconcile', 'etsy.pod.prepare', 'fiverr.handoff.prepare', 'fs.append', 'fs.edit', 'fs.list', 'fs.patch', 'fs.profile_csv', 'fs.read', 'fs.read_csv_rows', 'fs.read_xlsx_range', 'fs.search', 'fs.table_operation', 'fs.write', 'fs.write_csv', 'fs.write_docx', 'fs.write_dossier_sources', 'fs.write_svg_chart', 'fs.write_xlsx', 'fs.xlsx_sheets', 'fs.xlsx_table_operation', 'notebook.feedback', 'notebook.read', 'notebook.write', 'quest.update', 'recall_conversation', 'routine.notepad', 'service.studio.prepare', 'skill.list', 'skill.manage', 'skill.view', 'skill.write', 'station.inspect', 'todo', 'tool.search', 'web_fetch', 'web_request', 'web_search', 'website.audit.pack', 'website.demo.generate', 'website.leads.prepare', 'widget.get', 'widget.set'];
   EXPECTED.push('crm.demo.generate');
+  EXPECTED.push('image.order.inspect');
   EXPECTED.push('motion.clip.prepare');
   EXPECTED.push('channel.youtube.prepare', 'channel.youtube.initiate', 'channel.youtube.status', 'channel.youtube.upload', 'channel.youtube.verify');
   EXPECTED.push('website.audit.siteone');

@@ -211,6 +211,14 @@ financial commitment by itself.**
 No workflow can guarantee revenue. Revenue claims should be based on observed outcomes in the
 pipeline, not model-generated estimates.
 
+### Check an existing image before private handoff
+
+Use an agent with a computer and Cabinet in its private workspace. Choose a static PNG, JPG or WebP under a simple relative path such as `orders/logo.png`. The limits are 8 MiB, 16 million pixels and 8192 pixels per side. Export upright pixels first. Links, project paths, animations and fully invisible images are refused.
+
+1. For a first measurement, ask the agent to find `image.order.inspect` and provide `orderId`, `deliverableId`, `version`, `path`, ordered `width`, `height`, `format` and `alpha` (`required` or `not-required`). Required transparency needs at least one non-opaque pixel. `MEASURED` provides the file details without verifying a prior version.
+2. In **Private Fiverr Manual Handoff**, supply the evidence and a separate relative path mapping for each final in the evidence field. The inspection compares the order requirements with the decoded image and checks the supplied `proof` containing the independently recorded order ID, deliverable ID, version, fileName, bytes and sha256. Stop on `MISMATCH`, missing proof or error. Without file paths the recipe can only review the supplied records.
+3. Recheck after changes. Even `MATCH` cannot establish provenance, licensing, appearance, spelling, product fidelity, privacy or authorization. Inspect the actual image before human approval. The check runs one image at a time and never sends or writes a file. Filesystem checks detect observed changes during reading and cannot freeze a live directory.
+
 ## 7. Unattended operation
 
 Night Shift, cron/routines, provider recovery and bounded model/tool recovery already exist in

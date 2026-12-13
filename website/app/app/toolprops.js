@@ -31,6 +31,7 @@ const ToolProps = (() => {
     'website.leads.prepare': 'cabinet',
     'etsy.pod.prepare': 'cabinet',
     'fiverr.handoff.prepare': 'cabinet',
+    'image.order.inspect': 'cabinet',
     'service.studio.prepare': 'cabinet',
     'external.tools.inspect': 'studio',
     'visual.demo.plan': 'studio',
