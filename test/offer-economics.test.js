@@ -196,6 +196,33 @@ const throws = (fn, re, label) => { let err; try { fn(); } catch (e) { err = e; 
   unassigned.imports = [{ ...unassigned.imports[0], transactions: [tx('sale-unassigned', 'sale_receipt', '10', { settlementId: null })] }];
   A.eq(unassigned.imports[0].transactions.length, 1, 'unassigned fixture is explicit');
   A.eq(Economics.reconcile(unassigned).unassignedSettlementRows[0].transactionId, 'sale-unassigned', 'settlement-affecting row without settlement ID remains unresolved');
+  A.eq(Economics.reconcile(unassigned).unassignedSettlementRows[0], { importId: 'import-a', sourceSystem: 'marketplace', accountScope: 'shop-a', transactionId: 'sale-unassigned', kind: 'sale_receipt', status: 'settled' }, 'unassigned settlement rows retain both scopes');
+
+  const scopedBase = reconcileFixture({}).imports[0];
+  const scopedBatch = (importId, sourceSystem, accountScope, hash, transactions) => ({ ...scopedBase, importId, sourceSystem, accountScope, sourceSha256: hash.repeat(64), transactions });
+  const scopedImports = [
+    scopedBatch('a-sale', 'marketplace', 'shop-a', 'a', [tx('sale-a', 'sale_receipt', '100')]),
+    scopedBatch('a-payout', 'marketplace', 'shop-a', 'b', [tx('payout-a', 'payout', '90')]),
+    scopedBatch('b', 'marketplace', 'shop-b', 'c', [tx('sale-b', 'sale_receipt', '100'), tx('payout-b', 'payout', '110')]),
+    scopedBatch('other', 'other-source', 'shop-a', 'd', [tx('sale-other', 'sale_receipt', '100'), tx('payout-other', 'payout', '100'), tx('pending-other', 'refund', '1', { status: 'pending' })]),
+    scopedBatch('later', 'marketplace', 'shop-a', 'e', [tx('later', 'payout', '1', { settlementId: 'settlement-2' })])
+  ];
+  const scoped = Economics.reconcile(reconcileFixture({ imports: scopedImports })).payoutReconciliation;
+  A.eq(scoped.map(x => [x.settlementId, x.sourceSystem, x.accountScope, x.status, x.difference.minor]), [
+    ['settlement-1', 'marketplace', 'shop-a', 'mismatch', '-10'],
+    ['settlement-1', 'marketplace', 'shop-b', 'mismatch', '10'],
+    ['settlement-1', 'other-source', 'shop-a', 'pending-components', '0'],
+    ['settlement-2', 'marketplace', 'shop-a', 'unattributed-payout', '1']
+  ], 'settlements stay separate by source and account, and pending rows affect only their own scope');
+  A.eq([scoped[0].expectedRowCount, scoped[0].payoutRowCount], [1, 1], 'same-scope settlement components across files are combined');
+  A.eq(Economics.reconcile(reconcileFixture({ imports: scopedImports.slice().reverse() })).payoutReconciliation, scoped, 'payout group order and amounts do not depend on import order');
+  const splitMatch = scopedImports.slice(0, 2).map(batch => ({ ...batch, transactions: batch.transactions.map(row => row.kind === 'payout' ? { ...row, amountMinor: '100' } : row) }));
+  A.eq(Economics.reconcile(reconcileFixture({ imports: splitMatch })).payoutReconciliation[0].status, 'matched', 'same-scope components split across files can match');
+  const crossSource = [
+    scopedBatch('source-a', 'source-a', 'shop-a', 'a', [tx('source-sale-a', 'sale_receipt', '100'), tx('source-payout-a', 'payout', '90')]),
+    scopedBatch('source-b', 'source-b', 'shop-a', 'b', [tx('source-sale-b', 'sale_receipt', '100'), tx('source-payout-b', 'payout', '110')])
+  ];
+  A.eq(Economics.reconcile(reconcileFixture({ imports: crossSource })).payoutReconciliation.map(x => [x.sourceSystem, x.status, x.difference.minor]), [['source-a', 'mismatch', '-10'], ['source-b', 'mismatch', '10']], 'opposite differences from different sources cannot cancel');
 
   const conflictingTransaction = reconcileFixture({});
   conflictingTransaction.imports[1] = { ...conflictingTransaction.imports[1], sourceSha256: 'b'.repeat(64), transactions: conflictingTransaction.imports[1].transactions.map((row, i) => i === 0 ? { ...row, amountMinor: '10001' } : row) };

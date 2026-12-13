@@ -8,6 +8,12 @@ ChatGPT Web und Codex dürfen innerhalb ihrer jeweils verfügbaren Funktionen un
 
 ## Bearbeitungsübergabe
 
+### Payout reconciliation — 2026-12-13
+
+- **LEAD_ACCEPTED_PENDING_GITHUB_GATE**. Terra fixed settlement grouping and added regression cases for offsetting differences, pending isolation, split files and import order. Lead reviewed the actual diff and updated both dossier recipes. Verify five checks on the result commit before further development.
+
+- Codex owned the economics tool, its regression tests, mirrored business recipe and checkpoint. The preceding image inventory passed all five GitHub checks on matching local/remote `f239d3d6b` (49063574485, 49063574450, 49063574533, 49063574471, 49063571188). This completes the Studio access and inventory block. The inspected machine had ComfyUI Desktop and no base image candidates in the checked folders. Runtime configuration and commercial image use remain open.
+
 ### Image tooling inventory — 2026-12-13
 
 - **IN_PROGRESS**. Codex owns the ComfyUI image inventory and documentation. No competing claim. The operator reserved video work for PixelWissen. The previous fork restriction was resolved by the maintainer. Clean matching base `9afe3db98` passed fast-gate 48912170953, secret-history 48912170941, eval-gates 48912170889 and both orchestration runs 48912170888 / 48912165703. This completes binary collection and supersedes the earlier blocked status.

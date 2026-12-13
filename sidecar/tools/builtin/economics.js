@@ -242,20 +242,22 @@
       if (row.status === 'pending') pendingContribution += signedContribution(row);
       const affectsSettlement = row.kind === 'payout' || signedExpectedPayout(row) !== 0n;
       if (!affectsSettlement || row.status === 'reversed') continue;
-      if (row.settlementId === null) { unassignedSettlementRows.push({ importId: row.importId, transactionId: row.transactionId, kind: row.kind, status: row.status }); continue; }
-      const group = settlementGroups.get(row.settlementId) || { settlementId: row.settlementId, expected: 0n, observed: 0n, expectedRows: 0, payoutRows: 0, pendingRows: 0 };
+      if (row.settlementId === null) { unassignedSettlementRows.push({ importId: row.importId, sourceSystem: row.sourceSystem, accountScope: row.accountScope, transactionId: row.transactionId, kind: row.kind, status: row.status }); continue; }
+      const groupKey = JSON.stringify([row.sourceSystem, row.accountScope, row.settlementId]);
+      const group = settlementGroups.get(groupKey) || { settlementId: row.settlementId, sourceSystem: row.sourceSystem, accountScope: row.accountScope, expected: 0n, observed: 0n, expectedRows: 0, payoutRows: 0, pendingRows: 0 };
       if (row.status === 'pending') group.pendingRows++;
       else if (row.kind === 'payout') { group.observed += BigInt(row.amountMinor); group.payoutRows++; }
       else { group.expected += signedExpectedPayout(row); group.expectedRows++; }
-      settlementGroups.set(row.settlementId, group);
+      settlementGroups.set(groupKey, group);
     }
-    const payoutReconciliation = Array.from(settlementGroups.values()).sort((a, b) => a.settlementId < b.settlementId ? -1 : a.settlementId > b.settlementId ? 1 : 0).map(group => {
+    const compareCodeUnits = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+    const payoutReconciliation = Array.from(settlementGroups.values()).sort((a, b) => compareCodeUnits(a.settlementId, b.settlementId) || compareCodeUnits(a.sourceSystem, b.sourceSystem) || compareCodeUnits(a.accountScope, b.accountScope)).map(group => {
       const difference = group.observed - group.expected;
       const status = group.pendingRows ? 'pending-components'
         : group.expectedRows === 0 ? 'unattributed-payout'
         : group.payoutRows === 0 ? 'missing-payout'
         : difference === 0n ? 'matched' : 'mismatch';
-      return { settlementId: group.settlementId, status, expectedPayout: decimalAmount(group.expected, currency), observedPayout: decimalAmount(group.observed, currency), difference: decimalAmount(difference, currency), expectedRowCount: group.expectedRows, payoutRowCount: group.payoutRows, pendingRowCount: group.pendingRows };
+      return { settlementId: group.settlementId, sourceSystem: group.sourceSystem, accountScope: group.accountScope, status, expectedPayout: decimalAmount(group.expected, currency), observedPayout: decimalAmount(group.observed, currency), difference: decimalAmount(difference, currency), expectedRowCount: group.expectedRows, payoutRowCount: group.payoutRows, pendingRowCount: group.pendingRows };
     });
 
     const normalizedTime = [], duplicateTimeEntries = [], seenTime = new Map();
